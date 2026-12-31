@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Словно</title>
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <script>
+      window.slovnoTelegramReady = new Promise(resolve => {
+        let resume = false
+        try { resume = sessionStorage.getItem('slovno-telegram-launch') === '1' } catch {}
+        if (!resume && !/(?:^#|[?&])tgWebAppData=/.test(location.hash + location.search)) {
+          resolve()
+          return
+        }
+        const sdk = document.createElement('script')
+        sdk.src = 'https://telegram.org/js/telegram-web-app.js?65'
+        const timeout = setTimeout(() => {
+          sdk.remove()
+          resolve()
+        }, 5000)
+        sdk.onload = sdk.onerror = () => {
+          clearTimeout(timeout)
+          resolve()
+        }
+        document.head.append(sdk)
+      })
+    </script>
+    <script type="module" crossorigin src="./assets/index-C8A4zTHx.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/index-BBbdEXqR.js">
+    <link rel="modulepreload" crossorigin href="./assets/activities-CDmJmUP3.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Df9ManHu.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
